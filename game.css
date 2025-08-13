@@ -1,0 +1,113 @@
+/* Background with image */
+body {
+    background: url('BG.jpg') no-repeat center center fixed; /* Change bg.jpg to your image */
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Dark overlay for readability */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+/* Game container */
+div {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Title styles */
+h2 {
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    font-size: 1.8rem;
+}
+
+h3 {
+    font-weight: normal;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+/* Input styling */
+input[type="number"] {
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 15px;
+    width: 150px;
+    text-align: center;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.2);
+}
+
+/* Button styling */
+button {
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    color: white;
+    padding: 10px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, #5b86e5, #36d1dc);
+}
+
+/* Message text */
+#msg {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#timer {
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.418);
+    padding: 8px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+    text-align: center;
+    position: fixed;
+    top: 15px;
+    left: 43%;
+    z-index: 2;
+}
